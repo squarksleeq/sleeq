@@ -302,6 +302,12 @@ a {
   color: #fff;
 }
 
+@media (min-width: 701px) and (max-width: 960px) {
+  .listen-link:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 700px) {
   .site-header {
     padding: 24px 6%;
