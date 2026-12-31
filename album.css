@@ -218,6 +218,90 @@ a {
   letter-spacing: 1px;
 }
 
+/* LISTEN & WATCH */
+
+.listen-section {
+  margin-bottom: 80px;
+}
+
+.listen-label {
+  margin: 0 0 18px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.listen-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.listen-link {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 16px 20px;
+  border: 1px solid #383838;
+  background: #0b0b0b;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.listen-link:hover {
+  background: #1a1a1a;
+  border-color: #777;
+}
+
+.listen-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.listen-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.spotify-icon {
+  color: #1ed760;
+}
+
+.youtube-icon {
+  color: #ff0033;
+}
+
+.melon-icon {
+  color: #00cd3c;
+}
+
+.listen-action {
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.listen-link:hover .listen-action {
+  color: #fff;
+}
+
 @media (max-width: 700px) {
   .site-header {
     padding: 24px 6%;
@@ -280,167 +364,14 @@ a {
   }
 
   .listen-section {
-  margin-bottom: 80px;
-}
+    margin-bottom: 56px;
+  }
 
-.listen-label {
-  margin: 0 0 18px;
-  color: #777;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.listen-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.listen-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-width: 0;
-  padding: 24px;
-  color: #fff;
-  text-decoration: none;
-  transition: background-color 0.2s, opacity 0.2s;
-}
-
-.listen-link + .listen-link {
-  border-left: 1px solid var(--line);
-}
-
-.listen-link:hover {
-  background: #151515;
-}
-
-.listen-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.listen-icon {
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
-}
-
-.spotify-icon {
-  color: #1ed760;
-}
-
-.youtube-icon {
-  color: #ff0033;
-}
-
-.listen-action {
-  color: #999;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-align: right;
-}
-
-.listen-link:hover .listen-action {
-  color: #fff;
-}
-
-@media (max-width: 700px) {
   .listen-links {
     grid-template-columns: 1fr;
   }
 
-  .listen-link {
-    padding: 20px 0;
-  }
-
-  .listen-link + .listen-link {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-}
-
   .site-footer {
     padding: 24px 6%;
   }
-}
-
-/* 스트리밍 링크 크기 수정 */
-.listen-links .listen-link {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 20px;
-}
-
-.listen-links .listen-brand {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-}
-
-.listen-links .listen-icon {
-  display: block;
-  width: 24px !important;
-  height: 24px !important;
-  flex: 0 0 24px;
-}
-
-.listen-links .listen-action {
-  font-size: 9px;
-  text-align: right;
-}
-
-@media (max-width: 700px) {
-  .listen-links .listen-link {
-    padding: 16px 0;
-  }
-}
-
-/* LISTEN & WATCH: 링크를 버튼처럼 보이게 */
-.listen-links {
-  gap: 12px;
-  border: 0;
-}
-
-.listen-links .listen-link {
-  box-sizing: border-box;
-  min-height: 64px;
-  padding: 16px 20px;
-  border: 1px solid #383838;
-  background: #0b0b0b;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.listen-links .listen-link + .listen-link {
-  border-left: 1px solid #383838;
-}
-
-.listen-links .listen-link:hover {
-  background: #1a1a1a;
-  border-color: #777;
-}
-
-.listen-links .listen-brand {
-  color: #fff;
-}
-
-.listen-links .listen-action {
-  color: #aaa;
-  transition: color 0.2s ease;
-}
-
-.listen-links .listen-link:hover .listen-action {
-  color: #fff;
 }
