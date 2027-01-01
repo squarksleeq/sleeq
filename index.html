@@ -42,15 +42,30 @@
       font-display: swap;
     }
 
+    /* =========================
+       DESIGN TOKENS (3-COLOR SYSTEM + 5% MARGIN)
+    ========================= */
     :root {
-      --bg: #080808;
-      --text: #f5f5f5;
-      --muted: #777;
-      --line: #292929;
-      --page-padding: 6%;
+      --red: #bd2a23;
+      --yellow: #f7f097;
+      --black: #0a0a0a;
+
+      --text-on-dark: #f7f097;
+      --text-on-dark-muted: rgba(247, 240, 151, 0.78);
+      --text-on-light: #0a0a0a;
+      --text-on-light-muted: rgba(10, 10, 10, 0.72);
+
+      --line-dark: rgba(247, 240, 151, 0.28);
+      --line-light: rgba(10, 10, 10, 0.28);
+
+      --page-padding: 5vw;
+      --max-width: 1440px;
+
+      --font-display: Arial, 'Helvetica Neue', 'Noto Sans KR', sans-serif;
+      --font-body: 'Jeju Myeongjo', serif;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -58,45 +73,54 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 84px;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Jeju Myeongjo', serif;
-      min-height: 100vh;
+      background: var(--black);
+      color: var(--text-on-dark);
+      font-family: var(--font-body);
+      line-height: 1.6;
       overflow-x: hidden;
+      text-align: left;
     }
 
-    a {
-      color: inherit;
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
     }
 
     /* =========================
        HEADER
     ========================= */
-
     header {
-      position: absolute;
+      position: sticky;
       top: 0;
-      left: 0;
-      z-index: 10;
-
+      z-index: 100;
       width: 100%;
-      padding: 32px var(--page-padding);
+      padding: 20px var(--page-padding);
+      background: var(--red);
+      color: var(--black);
+      border-bottom: 1px solid var(--line-light);
+    }
 
+    .header-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
     }
 
     .logo {
-      color: #fff;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
       text-decoration: none;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 4px;
     }
 
     .header-nav {
@@ -106,139 +130,98 @@
     }
 
     .header-nav a {
-      color: #aaa;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       text-decoration: none;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      transition: color 0.25s;
+      transition: color 0.2s ease;
     }
 
     .header-nav a:hover {
-      color: #fff;
-    }
-
-    .header-label {
-      color: #666;
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-
-    /* =========================
-       MAIN / INTRO — EDITORIAL COLLAGE
-    ========================= */
-
-    main {
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 118px 5vw 72px;
-      text-align: left;
-      overflow: hidden;
-    }
-
-    .intro {
-      position: relative;
-      width: min(100%, 1440px);
-      min-height: min(690px, calc(100svh - 190px));
-      isolation: isolate;
-    }
-
-    .collage-label {
-      position: absolute;
-      z-index: 3;
-      top: 1%;
-      left: 1%;
-      color: #777;
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-
-    .collage-title {
-      position: absolute;
-      z-index: 3;
-      left: 4%;
-      top: 35%;
-      margin: 0;
-      color: rgba(245,245,245,.94);
-      font-family: Arial, sans-serif;
-      font-size: clamp(58px, 13vw, 190px);
-      font-weight: 700;
-      line-height: .85;
-      letter-spacing: -.075em;
-      white-space: nowrap;
-      width: max-content;
-      max-width: none;
-      pointer-events: none;
-      mix-blend-mode: difference;
-    }
-
-    .hero-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      width: 100%;
-      max-width: 1600px;
-      margin: 18px auto 0;
-      padding: 0 1%;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 18px 10px;
-      border: 1px solid var(--black);
-      color: var(--black);
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background-color .2s ease, color .2s ease;
-    }
-
-    .hero-cta:hover {
-      background: var(--black);
       color: var(--yellow);
     }
 
+    .header-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-on-light-muted);
+    }
+
+    /* =========================
+       MAIN / INTRO (3x3 ALIGNED ARCHIVE)
+    ========================= */
+    main {
+      background: var(--red);
+      color: var(--black);
+      padding: 56px var(--page-padding) 64px;
+    }
+
+    .intro {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 28px;
+    }
+
+    .collage-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-on-light-muted);
+      margin-bottom: 10px;
+    }
+
+    .collage-title {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 11vw, 152px);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.06em;
+      color: var(--black);
+    }
+
     .collage-note {
-      color: #777;
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      letter-spacing: .18em;
+      color: var(--text-on-light-muted);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-align: right;
-      line-height: 1.9;
+      line-height: 1.8;
       white-space: nowrap;
     }
 
-    .collage-rule {
-      position: absolute;
-      z-index: 2;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background: #292929;
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 1.5vw, 18px);
     }
 
     .photo-tile {
-      position: absolute;
+      position: relative;
       display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      border: 0;
+      border: 1px solid rgba(0, 0, 0, 0.35);
       padding: 0;
-      background: #151515;
+      background: var(--black);
       cursor: zoom-in;
-      outline-offset: 5px;
-      transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+      outline-offset: 4px;
     }
 
     .photo-tile img {
@@ -246,35 +229,66 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(.82);
-      transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+      filter: saturate(0.92);
+      transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s ease;
     }
 
-    .photo-tile:hover { z-index: 4; transform: translateY(-5px) rotate(0deg) !important; }
-    .photo-tile:hover img { transform: scale(1.045); filter: saturate(1); }
-    .photo-tile:focus-visible { outline: 1px solid #eee; }
+    .photo-tile:hover img {
+      transform: scale(1.04);
+      filter: saturate(1);
+    }
 
-    .photo-1 { left: 7%; top: 9%; width: 18%; height: 48%; transform: rotate(-2deg); }
-    .photo-2 { left: 27%; top: 18%; width: 13%; height: 30%; transform: rotate(2deg); }
-    .photo-3 { left: 42%; top: 5%; width: 17%; height: 37%; transform: rotate(1deg); }
-    .photo-4 { right: 5%; top: 10%; width: 19%; height: 52%; transform: rotate(2deg); }
-    .photo-5 { left: 19%; bottom: 7%; width: 14%; height: 34%; transform: rotate(1deg); }
-    .photo-6 { left: 36%; bottom: 5%; width: 22%; height: 37%; transform: rotate(-2deg); }
-    .photo-7 { right: 25%; bottom: 9%; width: 13%; height: 28%; transform: rotate(2deg); }
-    .photo-8 { right: 9%; bottom: 3%; width: 13%; height: 29%; transform: rotate(-2deg); }
-    .photo-9 { left: 1%; bottom: 17%; width: 11%; height: 26%; transform: rotate(-3deg); }
+    .photo-tile:focus-visible {
+      outline: 2px solid var(--yellow);
+    }
 
     .photo-index {
       position: absolute;
-      left: 8px;
-      bottom: 8px;
-      color: white;
-      font: 9px/1 Arial, sans-serif;
-      letter-spacing: .12em;
-      text-shadow: 0 1px 6px #000;
+      left: 10px;
+      bottom: 10px;
+      color: var(--yellow);
+      font: 700 10px/1 var(--font-display);
+      letter-spacing: 0.12em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
       pointer-events: none;
     }
 
+    .hero-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      max-width: var(--max-width);
+      margin: 28px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      background: var(--black);
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       LIGHTBOX
+    ========================= */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -284,201 +298,286 @@
       align-items: center;
       justify-items: center;
       padding: 48px 24px;
-      background: rgba(0,0,0,.94);
+      background: rgba(0, 0, 0, 0.95);
       opacity: 0;
       visibility: hidden;
-      transition: opacity .25s ease, visibility .25s ease;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .lightbox.is-open { opacity: 1; visibility: visible; }
-    .lightbox-image-wrap { width: min(100%, 1100px); height: min(82vh, 1000px); display: grid; place-items: center; }
-    .lightbox-image { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-    .lightbox-button, .lightbox-close {
-      display: grid; place-items: center;
-      width: 44px; height: 44px;
-      border: 1px solid #444; border-radius: 50%;
-      color: #eee; background: transparent; cursor: pointer;
-      font: 20px/1 Arial, sans-serif;
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
     }
-    .lightbox-close { position: absolute; top: 24px; right: 28px; }
-    .lightbox-count { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: #777; font: 10px Arial, sans-serif; letter-spacing: .2em; }
-    body.lightbox-open { overflow: hidden; }
+
+    .lightbox-image-wrap {
+      width: min(100%, 1100px);
+      height: min(82vh, 1000px);
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-button,
+    .lightbox-close {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-dark);
+      border-radius: 50%;
+      color: var(--yellow);
+      background: transparent;
+      cursor: pointer;
+      font: 22px/1 var(--font-display);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-button:hover,
+    .lightbox-close:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+    }
+
+    .lightbox-count {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-on-dark-muted);
+      font: 700 11px var(--font-display);
+      letter-spacing: 0.2em;
+    }
+
+    body.lightbox-open {
+      overflow: hidden;
+    }
 
     /* =========================
-       SOCIAL LINKS
+       SECTION COMMON
     ========================= */
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      gap: 12px;
-      width: 100%;
-      max-width: 510px;
-      margin: 0 auto;
-    }
-
-    .social-button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-
-      flex: 1;
-      min-width: 0;
-      padding: 16px 12px;
-
-      border: 1px solid #555;
-      color: #fff;
-      text-decoration: none;
-
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-display);
       font-size: 11px;
-      letter-spacing: 1.5px;
-      white-space: nowrap;
-
-      transition:
-        background 0.25s,
-        color 0.25s,
-        border-color 0.25s;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      margin-bottom: 24px;
     }
 
-    .social-button:hover {
-      background: #fff;
-      color: #080808;
-      border-color: #fff;
-    }
-
-
-    /* =========================
-       DISCOGRAPHY
-    ========================= */
-
-    .discography {
-      padding: 110px var(--page-padding) 100px;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 30px;
-    }
-
+    .about-heading,
     .archive-heading {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-
-      margin-bottom: 48px;
+      gap: 24px;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
     }
 
-    .section-label {
-      margin-bottom: 16px;
-
-      color: #777;
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
+    .about-heading h2,
     .archive-heading h2 {
-      font-size: clamp(30px, 5vw, 56px);
-      font-weight: 400;
-      letter-spacing: -0.04em;
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+      text-transform: uppercase;
     }
 
+    .about-index,
     .archive-count {
-      padding-bottom: 8px;
-
-      color: #555;
+      font-family: var(--font-display);
       font-size: 11px;
-      letter-spacing: 2px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       white-space: nowrap;
     }
 
+    /* =========================
+       01 / ABOUT
+    ========================= */
+    .about {
+      padding: 96px var(--page-padding);
+      background: var(--black);
+      color: var(--text-on-dark);
+    }
 
-    /* ALBUM GRID */
+    .about .section-tag {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .about-heading {
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .about-index {
+      color: var(--text-on-dark-muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .about-kr {
+      color: var(--yellow);
+      font-size: clamp(20px, 2vw, 26px);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .about-text {
+      max-width: 68ch;
+    }
+
+    .about-bio {
+      color: var(--text-on-dark-muted);
+      font-size: clamp(15px, 1.08vw, 17px);
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .about-note {
+      margin-top: 28px;
+      padding-left: 16px;
+      border-left: 3px solid var(--yellow);
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-display);
+      font-size: 12px;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .about-note strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--yellow);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    /* =========================
+       02 / DISCOGRAPHY (ALIGNED 3-COL GRID)
+    ========================= */
+    .discography {
+      padding: 96px var(--page-padding);
+      background: var(--yellow);
+      color: var(--text-on-light);
+    }
+
+    .discography .section-tag {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    .archive-heading {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .archive-count {
+      color: var(--text-on-light-muted);
+    }
 
     .album-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 28px;
+      align-items: stretch;
     }
 
     .album-card {
-      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      background: var(--black);
+      color: var(--yellow);
+      text-decoration: none;
+      transition: transform 0.25s ease;
+    }
+
+    .album-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .album-card:focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 4px;
     }
 
     .album-cover {
       position: relative;
       overflow: hidden;
-
       width: 100%;
       aspect-ratio: 1 / 1;
-
-      background: #151515;
+      background: #171717;
     }
 
     .album-cover img {
       display: block;
-
       width: 100%;
       height: 100%;
       object-fit: cover;
-
-      transition:
-        transform 0.6s ease,
-        opacity 0.4s ease;
+      transition: transform 0.45s ease;
     }
 
     .album-card:hover .album-cover img {
-      transform: scale(1.035);
-      opacity: 0.8;
+      transform: scale(1.04);
     }
 
     .album-index {
       position: absolute;
-      top: 16px;
-      left: 16px;
-
-      color: #fff;
+      top: 12px;
+      left: 12px;
+      color: var(--yellow);
+      font-family: var(--font-display);
       font-size: 11px;
-      letter-spacing: 1px;
-
-      text-shadow: 0 1px 8px #000;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-shadow: 0 1px 6px #000;
     }
 
     .album-arrow {
       position: absolute;
-      right: 16px;
-      bottom: 16px;
-
+      right: 12px;
+      bottom: 12px;
       display: flex;
       justify-content: center;
       align-items: center;
-
       width: 34px;
       height: 34px;
-
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--yellow);
       border-radius: 50%;
-
-      color: #fff;
-      font-size: 16px;
-
-      opacity: 0;
-      transform: translateY(5px);
-
-      transition:
-        opacity 0.3s ease,
-        transform 0.3s ease;
+      color: var(--yellow);
+      background: rgba(0, 0, 0, 0.45);
+      font-size: 15px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .album-card:hover .album-arrow {
-      opacity: 1;
-      transform: translateY(0);
+      background: var(--yellow);
+      color: var(--black);
     }
 
-
-    /* ALBUM INFORMATION */
-
     .album-info {
-      padding-top: 20px;
+      padding: 16px 4px 6px;
     }
 
     .album-title-row {
@@ -489,871 +588,327 @@
     }
 
     .album-title-row h3 {
-      font-size: clamp(16px, 2vw, 23px);
-      font-weight: 400;
-      letter-spacing: 0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 700;
+      color: var(--yellow);
     }
 
     .album-title-row span {
-      color: #777;
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-display);
       font-size: 12px;
-      letter-spacing: 1px;
       white-space: nowrap;
     }
 
     .album-info > p {
-      margin-top: 10px;
-
-      color: #666;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      line-height: 1.8;
+      margin-top: 8px;
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.1em;
     }
 
     .archive-bottom {
       display: flex;
       justify-content: space-between;
-
-      margin-top: 72px;
-      padding-top: 18px;
-
-      border-top: 1px solid var(--line);
-
-      color: #555;
-      font-size: 9px;
-      letter-spacing: 2px;
+      margin-top: 56px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-light);
+      color: var(--text-on-light-muted);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
     }
 
+    /* =========================
+       03 / CONTACT
+    ========================= */
+    .contact-section {
+      padding: 96px var(--page-padding);
+      background: var(--black);
+      color: var(--text-on-dark);
+    }
+
+    .contact-section .section-tag {
+      background: var(--red);
+      color: var(--yellow);
+    }
+
+    .contact-email {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      margin-bottom: 32px;
+    }
+
+    .contact-email-label {
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .contact-email-address {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 700;
+      border-bottom: 2px solid transparent;
+      overflow-wrap: anywhere;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-email:hover .contact-email-address {
+      border-bottom-color: var(--yellow);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 132px;
+      padding: 14px 24px;
+      border: 1px solid var(--line-dark);
+      color: var(--yellow);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-button:hover {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+    }
 
     /* =========================
        FOOTER
     ========================= */
-
     footer {
       width: 100%;
       padding: 28px var(--page-padding);
-
-      display: flex;
-      justify-content: space-between;
-
-      border-top: 1px solid #181818;
-
-      color: #555;
-      font-size: 10px;
-      letter-spacing: 1px;
+      background: var(--black);
+      border-top: 1px solid var(--line-dark);
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.12em;
     }
 
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
 
     /* =========================
-       MOBILE
+       RESPONSIVE
     ========================= */
-
-    @media (max-width: 600px) {
-
-      :root {
-        --page-padding: 6%;
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
       }
+      .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
+    @media (max-width: 640px) {
       header {
-        padding: 24px var(--page-padding);
+        padding: 18px var(--page-padding);
       }
-
-      .logo {
-        font-size: 18px;
-      }
-
       .header-nav {
         gap: 16px;
       }
-
-      .header-nav a {
-        font-size: 9px;
-        letter-spacing: 0.8px;
-      }
-
       .header-label {
         display: none;
       }
-
       main {
-        min-height: 100svh;
-        padding: 110px 24px 70px;
+        padding: 36px var(--page-padding) 48px;
       }
-
-  .artist-name {
-  white-space: nowrap;
-  width: max-content;
-  max-width: none;
-
-  font-size: clamp(64px, 15vw, 240px);
-  font-weight: 700;
-  letter-spacing: -0.07em;
-  line-height: 0.85;
-
-  margin: 0;
-}
-
-      .artist-photo {
-        margin-bottom: 32px;
-      }
-
-      .description {
-        font-size: 13px;
-        margin-bottom: 32px;
-      }
-
-      .social-links {
+      .hero-top {
         flex-direction: column;
-        width: 100%;
-        max-width: 280px;
-        gap: 8px;
+        align-items: flex-start;
       }
-
-      .social-button {
-        width: 100%;
-        flex: none;
-        padding: 14px 12px;
-
-        font-size: 9px;
-        letter-spacing: 1px;
+      .collage-note {
+        text-align: left;
       }
-
-
-      /* MOBILE ARCHIVE */
-
-      .discography {
-        padding: 76px var(--page-padding) 70px;
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
-
-      .archive-heading {
-        margin-bottom: 32px;
+      .about,
+      .discography,
+      .contact-section {
+        padding: 64px var(--page-padding);
       }
-
-      .archive-heading h2 {
-        font-size: 30px;
-      }
-
-      .section-label {
-        font-size: 9px;
-        margin-bottom: 12px;
-      }
-
-      .archive-count {
-        font-size: 9px;
-        letter-spacing: 1px;
-      }
-
       .album-grid {
         grid-template-columns: 1fr;
-        gap: 44px;
+        gap: 24px;
       }
-
-      .album-info {
-        padding-top: 16px;
+      .social-links {
+        flex-direction: column;
+        max-width: 280px;
       }
-
-      .album-title-row h3 {
-        font-size: 22px;
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
       }
-
-      .album-arrow {
-        opacity: 1;
-        transform: none;
+      .lightbox {
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        gap: 8px;
+        padding: 52px 10px;
       }
-
-      .archive-bottom {
-        margin-top: 56px;
+      .lightbox-button {
+        width: 34px;
+        height: 34px;
       }
-
-      footer {
-        padding: 24px var(--page-padding);
+      .lightbox-close {
+        top: 14px;
+        right: 14px;
       }
-    }
-
-
-    @media (max-width: 700px) {
-      main { min-height: 100svh; padding: 100px 5vw 44px; }
-      .intro { min-height: 680px; min-height: calc(100svh - 145px); }
-      .collage-label { top: 0; left: 0; font-size: 8px; }
-      .collage-title { top: 39%; left: 0; font-size: clamp(52px, 17vw, 112px); letter-spacing: -.075em; white-space: nowrap; }
-      .photo-1 { left: 5%; top: 8%; width: 32%; height: 31%; }
-      .photo-2 { left: 41%; top: 5%; width: 22%; height: 24%; }
-      .photo-3 { right: 3%; left: auto; top: 15%; width: 28%; height: 30%; }
-      .photo-4 { right: 4%; top: 49%; width: 28%; height: 34%; }
-      .photo-5 { left: 4%; bottom: 4%; width: 25%; height: 27%; }
-      .photo-6 { left: 32%; bottom: 5%; width: 31%; height: 30%; }
-      .photo-7 { right: 35%; bottom: 38%; width: 19%; height: 20%; }
-      .photo-8 { right: 2%; bottom: 4%; width: 27%; height: 25%; }
-      .photo-9 { left: 2%; top: 43%; width: 17%; height: 21%; }
-      .collage-note { font-size: 7px; text-align: left; }
-      .hero-bar { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 0; }
-      .hero-cta { font-size: 9px; letter-spacing: .13em; padding: 10px 14px 9px; }
-      .photo-index { left: 5px; bottom: 5px; font-size: 8px; }
-      .lightbox { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 6px; padding: 52px 10px; }
-      .lightbox-image-wrap { height: 78vh; }
-      .lightbox-button { width: 34px; height: 34px; }
-      .lightbox-close { top: 12px; right: 12px; }
-    }
-
-    /* REDUCED MOTION */
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-	  .contact-section {
-  font-size: 20px;
-  margin: 80px 0;
-  padding: 0 var(--page-padding);
-}
-
-.contact-section p {
-  font-size: 14px;
-  letter-spacing: 0.15em;
-}
-
-.contact-section a {
-  font-size: 28px;
-}
-
-.contact-section .contact-email {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.contact-section .contact-email-label {
-  color: rgba(247, 240, 151, .62);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.contact-section .contact-email-address {
-  font-size: clamp(20px, 2.6vw, 30px);
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid transparent;
-  transition: border-color .2s ease;
-}
-
-.contact-section .contact-email:hover .contact-email-address {
-  border-bottom-color: var(--yellow);
-}
-
-	  /* 앨범 카드 hover 효과 */
-.album-card {
-  display: block;
-  transition: transform 0.25s ease;
-}
-
-.album-card:hover {
-  transform: translateY(-6px);
-}
-
-/* 앨범 커버 확대 */
-.album-cover img {
-  transition: transform 0.35s ease;
-}
-
-.album-card:hover .album-cover img {
-  transform: scale(1.03);
-}
-
-/* 키보드로 선택했을 때 표시 */
-.album-card:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 6px;
-}
-
-
-
-    /* INTRO PHOTO ARCHIVE */
-    main {
-      padding: 118px 6% 88px;
-    }
-
-    .intro-gallery {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    .intro-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 30px;
-    }
-
-    .intro-gallery .artist-name {
-      margin: 0;
-      font-size: clamp(64px, 11vw, 132px);
-      line-height: .82;
-      letter-spacing: -.075em;
-    }
-
-    .gallery-caption {
-      color: #777;
-      font: 9px/1.6 Arial, sans-serif;
-      letter-spacing: .16em;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .gallery-caption span { color: #aaa; }
-
-    .portrait-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(8px, 1.35vw, 18px);
-    }
-
-    .portrait-tile {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      padding: 0;
-      overflow: hidden;
-      border: 0;
-      background: #171717;
-      cursor: zoom-in;
-      text-align: left;
-    }
-
-    .portrait-tile img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: saturate(.82);
-      transition: transform .65s cubic-bezier(.2,.7,.2,1), opacity .35s ease;
-    }
-
-    .portrait-tile:hover img,
-    .portrait-tile:focus-visible img {
-      transform: scale(1.045);
-      opacity: .82;
-    }
-
-    .portrait-tile:focus-visible {
-      outline: 1px solid #fff;
-      outline-offset: 4px;
-    }
-
-    .portrait-number {
-      position: absolute;
-      left: 12px;
-      bottom: 11px;
-      color: #fff;
-      font: 10px/1 Arial, sans-serif;
-      letter-spacing: .12em;
-      text-shadow: 0 1px 8px #000;
-      opacity: .85;
-    }
-
-    .photo-viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      grid-template-columns: 56px minmax(0, 1fr) 56px;
-      align-items: center;
-      justify-items: center;
-      gap: 14px;
-      padding: 5vh 4vw;
-      background: rgba(5, 5, 5, .96);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .25s ease, visibility .25s ease;
-    }
-
-    .photo-viewer.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .viewer-image {
-      display: block;
-      max-width: 100%;
-      max-height: 88vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      box-shadow: 0 12px 60px rgba(0,0,0,.35);
-    }
-
-    .viewer-close, .viewer-prev, .viewer-next {
-      display: grid;
-      place-items: center;
-      border: 1px solid #444;
-      border-radius: 50%;
-      background: transparent;
-      color: #eee;
-      cursor: pointer;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-
-    .viewer-close:hover, .viewer-prev:hover, .viewer-next:hover {
-      background: #eee;
-      color: #080808;
-      border-color: #eee;
-    }
-
-    .viewer-close {
-      position: absolute;
-      top: 24px;
-      right: 28px;
-      width: 42px;
-      height: 42px;
-      font-size: 24px;
-    }
-
-    .viewer-prev, .viewer-next {
-      width: 44px;
-      height: 44px;
-      font-size: 22px;
-    }
-
-    .viewer-meta {
-      position: absolute;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%);
-      color: #888;
-      font: 10px/1.4 Arial, sans-serif;
-      letter-spacing: .16em;
-    }
-
-    body.viewer-open { overflow: hidden; }
-
-    @media (max-width: 600px) {
-      main { padding: 108px 5% 64px; }
-      .intro-heading {
-        display: block;
-        margin-bottom: 22px;
-      }
-      .intro-gallery .artist-name {
-        font-size: clamp(64px, 20vw, 100px);
-        margin-bottom: 14px;
-      }
-      .gallery-caption { text-align: left; font-size: 8px; }
-      .portrait-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-      .portrait-tile { aspect-ratio: 3 / 4; }
-      .portrait-number { left: 7px; bottom: 7px; font-size: 8px; }
-      .photo-viewer {
-        grid-template-columns: 34px minmax(0, 1fr) 34px;
-        gap: 5px;
-        padding: 60px 8px;
-      }
-      .viewer-prev, .viewer-next { width: 32px; height: 32px; font-size: 18px; }
-      .viewer-close { top: 16px; right: 16px; }
-      .viewer-image { max-width: calc(100vw - 90px); max-height: 78vh; }
-      .viewer-meta { bottom: 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .portrait-tile img, .photo-viewer { transition: none; }
-    }
-
-
-
-    /* =========================
-       COLOR SYSTEM — RED / YELLOW / BLACK
-    ========================= */
-    :root {
-      --bg: #000000;
-      --text: #f7f097;
-      --muted: #5b160f;
-      --line: rgba(0,0,0,.28);
-      --red: #bd2a23;
-      --yellow: #f7f097;
-      --black: #000000;
-      --page-padding: 5vw;
-    }
-
-    body { background: var(--black); color: var(--yellow); }
-    header { background: var(--red); color: var(--black); }
-    .logo, .header-nav a, .header-label { color: var(--black); }
-    .header-nav a:hover { color: var(--yellow); }
-
-    main {
-      background: var(--red);
-      padding: 104px 4vw 48px;
-      min-height: auto;
-      display: block;
-    }
-    .intro {
-      width: 100%;
-      max-width: 1600px;
-      min-height: min(690px, calc(100svh - 150px));
-      margin: 0 auto;
-    }
-    .collage-label, .collage-note { color: rgba(0,0,0,.72); }
-    .collage-title {
-      color: var(--black);
-      mix-blend-mode: normal;
-      font-size: clamp(58px, 12vw, 176px);
-      left: 3%;
-      top: 38%;
-      letter-spacing: -.085em;
-    }
-    .collage-rule { background: rgba(0,0,0,.35); }
-    .photo-tile {
-      background: var(--yellow);
-      border: 1px solid rgba(0,0,0,.55);
-      box-shadow: 5px 6px 0 rgba(0,0,0,.14);
-    }
-    .photo-tile img { filter: saturate(.9) contrast(1.02); }
-    .photo-index { color: var(--yellow); text-shadow: 0 1px 5px #000; }
-    .photo-tile:focus-visible { outline-color: var(--yellow); }
-
-    .discography {
-      position: relative;
-      padding: 86px var(--page-padding) 72px;
-      background: var(--yellow);
-      color: var(--black);
-      border-top: 0;
-      scroll-margin-top: 20px;
-      overflow: hidden;
-    }
-    .discography::before {
-      content: "02 / DISCOGRAPHY";
-      display: inline-block;
-      margin: -86px 0 42px calc(-1 * var(--page-padding));
-      padding: 14px 28px 12px var(--page-padding);
-      background: var(--black);
-      color: var(--yellow);
-      font: 10px/1 Arial, sans-serif;
-      letter-spacing: .18em;
-    }
-    .archive-heading {
-      align-items: flex-end;
-      margin-bottom: 34px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(0,0,0,.32);
-    }
-    .section-label { color: rgba(0,0,0,.62); }
-    .archive-heading h2 {
-      color: var(--black);
-      font-family: Arial, sans-serif;
-      font-weight: 800;
-      letter-spacing: -.065em;
-      text-transform: uppercase;
-    }
-    .archive-count { color: rgba(0,0,0,.6); }
-    .album-grid { gap: clamp(12px, 2vw, 28px); }
-    .album-card {
-      position: relative;
-      padding: 10px;
-      background: var(--black);
-      color: var(--yellow);
-      box-shadow: 7px 7px 0 rgba(0,0,0,.13);
-      transition: transform .3s ease;
-    }
-    .album-card:nth-child(2) { transform: translateY(18px); }
-    .album-card:nth-child(3) { transform: translateY(36px); }
-    .album-card:hover { transform: translateY(-5px); }
-    .album-card:nth-child(2):hover, .album-card:nth-child(3):hover { transform: translateY(10px); }
-    .album-cover { background: #171717; }
-    .album-info { padding: 14px 4px 10px; }
-    .album-title-row h3 { color: var(--yellow); }
-    .album-title-row span, .album-info p { color: rgba(247,240,151,.62); }
-    .album-index { color: var(--yellow); }
-    .album-arrow { border-color: var(--yellow); color: var(--yellow); }
-    .archive-bottom {
-      margin-top: 68px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(0,0,0,.32);
-      color: rgba(0,0,0,.62);
-    }
-    .contact-section, footer {
-      background: var(--black);
-      color: var(--yellow);
-    }
-    .contact-section a { color: var(--yellow); }
-    .photo-viewer { background: rgba(0,0,0,.97); }
-    .viewer-close:hover, .viewer-prev:hover, .viewer-next:hover {
-      background: var(--yellow); color: var(--black); border-color: var(--yellow);
-    }
-
-    @media (max-width: 700px) {
-      header { padding: 22px 5vw; }
-      main { padding: 92px 4vw 34px; }
-      .intro { min-height: 640px; }
-      .collage-title { font-size: clamp(52px, 14vw, 100px); left: 2%; top: 43%; }
-      .discography { padding: 64px 5vw 58px; }
-      .discography::before { margin-top: -64px; }
-      .album-grid { grid-template-columns: 1fr 1fr; }
-      .album-card:nth-child(2), .album-card:nth-child(3) { transform: none; }
-      .album-card:nth-child(2):hover, .album-card:nth-child(3):hover { transform: translateY(-5px); }
-      .archive-bottom { margin-top: 28px; }
-    }
-    @media (max-width: 420px) {
-      .album-grid { grid-template-columns: 1fr; }
-      .album-card { max-width: 100%; }
-    }
-
-
-.contact-section .social-links {
-  display: flex;
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 12px;
-  width: auto;
-  max-width: none;
-  margin: 32px 0 0;
-  flex-wrap: wrap;
-}
-
-.contact-section .social-button {
-  flex: 0 0 auto;
-  min-width: 118px;
-  padding: 14px 22px;
-  font-size: 10px;
-}
-
-@media (max-width: 600px) {
-  .contact-section .social-links {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 280px;
-  }
-
-  .contact-section .social-button {
-    width: 100%;
-  }
-}
-
-    /* =========================
-       ABOUT / BIO
-    ========================= */
-
-    .about {
-      position: relative;
-      padding: 86px var(--page-padding) 78px;
-      background: var(--black);
-      color: var(--yellow);
-      overflow: hidden;
-    }
-    .about::before {
-      content: "01 / ABOUT";
-      display: inline-block;
-      margin: -86px 0 42px calc(-1 * var(--page-padding));
-      padding: 14px 28px 12px var(--page-padding);
-      background: var(--yellow);
-      color: var(--black);
-      font: 10px/1 Arial, sans-serif;
-      letter-spacing: .18em;
-    }
-    .about-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 34px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(247,240,151,.32);
-    }
-    .about-kicker {
-      margin-bottom: 14px;
-      color: rgba(247,240,151,.62);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-    .about-heading h2 {
-      color: var(--yellow);
-      font-family: Arial, sans-serif;
-      font-size: clamp(30px, 5vw, 56px);
-      font-weight: 800;
-      letter-spacing: -.065em;
-      line-height: 1.2;
-      text-transform: uppercase;
-    }
-    .about-index {
-      padding-bottom: 8px;
-      color: rgba(247,240,151,.6);
-      font-size: 11px;
-      letter-spacing: 2px;
-      white-space: nowrap;
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
-      gap: clamp(24px, 4vw, 64px);
-      align-items: start;
-    }
-    .about-text {
-      max-width: 880px;
-    }
-    .about-kr {
-      color: var(--yellow);
-      font-size: clamp(18px, 1.7vw, 24px);
-      line-height: 1.75;
-      letter-spacing: -.01em;
-      word-break: keep-all;
-    }
-    .about-bio {
-      color: rgba(247,240,151,.92);
-      font-size: clamp(14px, 1.05vw, 17px);
-      line-height: 2;
-      word-break: keep-all;
-    }
-    .about-note {
-      margin-top: 26px;
-      padding-left: 16px;
-      border-left: 1px solid rgba(247,240,151,.42);
-      color: rgba(247,240,151,.62);
-      font-size: 11px;
-      line-height: 1.9;
-      letter-spacing: .02em;
-      word-break: keep-all;
-    }
-    .about-note strong {
-      color: var(--yellow);
-      font-weight: 400;
-      letter-spacing: .16em;
-    }
-
-    @media (max-width: 700px) {
-      .about { padding: 64px 5vw 58px; }
-      .about::before { margin-top: -64px; margin-bottom: 30px; }
-      .about-heading { margin-bottom: 26px; padding-bottom: 16px; }
-      .about-grid { grid-template-columns: 1fr; gap: 22px; }
-      .about-index { display: none; }
-      .about-bio { line-height: 1.95; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
+
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://squarksleeq.github.io/sleeq/#website",
-      "name": "SLEEQ — Official Website",
-      "alternateName": [
-        "SLEEQ (슬릭) 공식 웹사이트"
-      ],
-      "url": "https://squarksleeq.github.io/sleeq/",
-      "inLanguage": "ko",
-      "description": "SLEEQ (슬릭) official website — Seoul-based independent South Korean hip-hop artist. Albums: 자유낙하 (Untethered) 2026, LMFIL 2018, COLOSSUS 2016. Bio and discography.",
-      "about": {
-        "@id": "https://squarksleeq.github.io/sleeq/#artist"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://squarksleeq.github.io/sleeq/#website",
+        "name": "SLEEQ — Official Website",
+        "alternateName": ["SLEEQ (슬릭) 공식 웹사이트"],
+        "url": "https://squarksleeq.github.io/sleeq/",
+        "inLanguage": "ko",
+        "description": "SLEEQ (슬릭) official website — Seoul-based independent South Korean hip-hop artist. Albums: 자유낙하 (Untethered) 2026, LMFIL 2018, COLOSSUS 2016. Bio and discography.",
+        "about": { "@id": "https://squarksleeq.github.io/sleeq/#artist" },
+        "publisher": { "@id": "https://squarksleeq.github.io/sleeq/#artist" }
       },
-      "publisher": {
-        "@id": "https://squarksleeq.github.io/sleeq/#artist"
+      {
+        "@type": "MusicGroup",
+        "@id": "https://squarksleeq.github.io/sleeq/#artist",
+        "name": "SLEEQ",
+        "alternateName": ["슬릭"],
+        "description": "SLEEQ (슬릭) is a Seoul-based independent South Korean hip-hop artist. She debuted in 2013 with LIGHTLESS and has released three studio albums: COLOSSUS (2016), LMFIL — Life Minus F Is Lie (2018) and 자유낙하 (Untethered) (2026, MUSIC&NEW). Official website of SLEEQ (슬릭).",
+        "url": "https://squarksleeq.github.io/sleeq/",
+        "genre": ["Korean hip-hop", "Hip-hop", "Alternative hip-hop"],
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "Seoul, South Korea",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Seoul",
+            "addressCountry": "South Korea"
+          }
+        },
+        "email": "squarksleeq@gmail.com",
+        "sameAs": [
+          "https://open.spotify.com/artist/6o2aThSX75afHwksESovZH",
+          "https://www.youtube.com/@squarksleeq",
+          "https://instagram.com/squarksleeq",
+          "https://www.tiktok.com/@sleeq78",
+          "https://musicbrainz.org/artist/6c2c11c5-6573-48bf-91b4-450d02013d5e",
+          "https://www.wikidata.org/wiki/Q16181412"
+        ]
       }
-    },
-    {
-      "@type": "MusicGroup",
-      "@id": "https://squarksleeq.github.io/sleeq/#artist",
-      "name": "SLEEQ",
-      "alternateName": [
-        "슬릭"
-      ],
-      "description": "SLEEQ (슬릭) is a Seoul-based independent South Korean hip-hop artist. She debuted in 2013 with LIGHTLESS and has released three studio albums: COLOSSUS (2016), LMFIL — Life Minus F Is Lie (2018) and 자유낙하 (Untethered) (2026, MUSIC&NEW). Official website of SLEEQ (슬릭).",
-      "url": "https://squarksleeq.github.io/sleeq/",
-      "genre": [
-        "Korean hip-hop",
-        "Hip-hop",
-        "Alternative hip-hop"
-      ],
-      "foundingLocation": {
-        "@type": "Place",
-        "name": "Seoul, South Korea",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Seoul",
-          "addressCountry": "South Korea"
-        }
-      },
-      "email": "squarksleeq@gmail.com",
-      "sameAs": [
-        "https://open.spotify.com/artist/6o2aThSX75afHwksESovZH",
-        "https://www.youtube.com/@squarksleeq",
-        "https://instagram.com/squarksleeq",
-        "https://www.tiktok.com/@sleeq78",
-        "https://musicbrainz.org/artist/6c2c11c5-6573-48bf-91b4-450d02013d5e",
-        "https://www.wikidata.org/wiki/Q16181412",
-        "https://genius.com/artists/Sleeq-kor",
-        "https://rateyourmusic.com/artist/sleeq",
-        "https://ko.wikipedia.org/wiki/%EC%8A%AC%EB%A6%AD_(%EB%9E%98%ED%8D%BC)",
-        "https://en.wikipedia.org/wiki/Sleeq",
-        "https://es.wikipedia.org/wiki/Sleeq",
-        "https://www.discogs.com/artist/18781802-Sleeq-3"
-      ],
-      "album": [
-        {
-          "@id": "https://squarksleeq.github.io/sleeq/untethered.html#album"
-        },
-        {
-          "@id": "https://squarksleeq.github.io/sleeq/lmfil.html#album"
-        },
-        {
-          "@id": "https://squarksleeq.github.io/sleeq/colossus.html#album"
-        }
-      ]
-    }
-  ]
-}
+    ]
+  }
   </script>
 </head>
-
 <body>
 
   <!-- HEADER -->
-
   <header>
-    <a href="#" class="logo">SLEEQ</a>
-
-    <nav class="header-nav">
-      <a href="#about">ABOUT ↓</a>
-      <a href="#discography">DISCOGRAPHY ↘</a>
-      <span class="header-label">OFFICIAL WEBSITE</span>
-    </nav>
+    <div class="header-inner">
+      <a href="#" class="logo">SLEEQ</a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#about">ABOUT ↓</a>
+        <a href="#discography">DISCOGRAPHY ↘</a>
+        <span class="header-label">OFFICIAL WEBSITE</span>
+      </nav>
+    </div>
   </header>
 
-
-  <!-- MAIN INTRO / EDITORIAL PHOTO COLLAGE -->
+  <!-- MAIN INTRO / ALIGNED 3x3 PHOTO ARCHIVE -->
   <main>
     <section class="intro" aria-label="SLEEQ photo archive">
-      <p class="collage-label">SLEEQ / PERSONAL ARCHIVE — 2026</p>
-      <h1 class="collage-title">SLEEQ</h1>
+      <div class="hero-top">
+        <div>
+          <p class="collage-label">SLEEQ / PERSONAL ARCHIVE — 2026</p>
+          <h1 class="collage-title">SLEEQ</h1>
+        </div>
+        <p class="collage-note">MUSIC / ART / LIFE<br>SELECT A FRAME TO EXPAND</p>
+      </div>
 
-      <button class="photo-tile photo-1" data-photo="0" aria-label="사진 1 크게 보기"><img src="./images/intro-01.jpg" alt="SLEEQ, black suit portrait"><span class="photo-index">01</span></button>
-      <button class="photo-tile photo-2" data-photo="1" aria-label="사진 2 크게 보기"><img src="./images/intro-02.jpg" alt="SLEEQ, black suit portrait"><span class="photo-index">02</span></button>
-      <button class="photo-tile photo-3" data-photo="2" aria-label="사진 3 크게 보기"><img src="./images/intro-03.jpg" alt="SLEEQ, monochrome portrait"><span class="photo-index">03</span></button>
-      <button class="photo-tile photo-4" data-photo="3" aria-label="사진 4 크게 보기"><img src="./images/intro-04.jpg" alt="SLEEQ, monochrome full portrait"><span class="photo-index">04</span></button>
-      <button class="photo-tile photo-5" data-photo="4" aria-label="사진 5 크게 보기"><img src="./images/intro-05.jpg" alt="SLEEQ, monochrome close-up"><span class="photo-index">05</span></button>
-      <button class="photo-tile photo-6" data-photo="5" aria-label="사진 6 크게 보기"><img src="./images/intro-06.jpg" alt="SLEEQ, red jacket rooftop portrait"><span class="photo-index">06</span></button>
-      <button class="photo-tile photo-7" data-photo="6" aria-label="사진 7 크게 보기"><img src="./images/intro-07.jpg" alt="SLEEQ, side profile portrait"><span class="photo-index">07</span></button>
-      <button class="photo-tile photo-8" data-photo="7" aria-label="사진 8 크게 보기"><img src="./images/intro-08.jpg" alt="SLEEQ, outdoor portrait"><span class="photo-index">08</span></button>
-      <button class="photo-tile photo-9" data-photo="8" aria-label="사진 9 크게 보기"><img src="./images/intro-09.jpg" alt="SLEEQ, red jacket portrait"><span class="photo-index">09</span></button>
+      <div class="photo-grid">
+        <button class="photo-tile" type="button" data-photo="0" aria-label="사진 1 크게 보기">
+          <img src="./images/intro-01.jpg" alt="SLEEQ, black suit portrait">
+          <span class="photo-index">01</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="1" aria-label="사진 2 크게 보기">
+          <img src="./images/intro-02.jpg" alt="SLEEQ, black suit portrait">
+          <span class="photo-index">02</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="2" aria-label="사진 3 크게 보기">
+          <img src="./images/intro-03.jpg" alt="SLEEQ, monochrome portrait">
+          <span class="photo-index">03</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="3" aria-label="사진 4 크게 보기">
+          <img src="./images/intro-04.jpg" alt="SLEEQ, monochrome full portrait">
+          <span class="photo-index">04</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="4" aria-label="사진 5 크게 보기">
+          <img src="./images/intro-05.jpg" alt="SLEEQ, monochrome close-up">
+          <span class="photo-index">05</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="5" aria-label="사진 6 크게 보기">
+          <img src="./images/intro-06.jpg" alt="SLEEQ, red jacket rooftop portrait">
+          <span class="photo-index">06</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="6" aria-label="사진 7 크게 보기">
+          <img src="./images/intro-07.jpg" alt="SLEEQ, side profile portrait">
+          <span class="photo-index">07</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="7" aria-label="사진 8 크게 보기">
+          <img src="./images/intro-08.jpg" alt="SLEEQ, outdoor portrait">
+          <span class="photo-index">08</span>
+        </button>
+        <button class="photo-tile" type="button" data-photo="8" aria-label="사진 9 크게 보기">
+          <img src="./images/intro-09.jpg" alt="SLEEQ, red jacket portrait">
+          <span class="photo-index">09</span>
+        </button>
+      </div>
 
-      <div class="collage-rule" aria-hidden="true"></div>
+      <div class="hero-bar">
+        <a class="hero-cta" href="./untethered.html">NEW ALBUM · 자유낙하 (Untethered) — LISTEN ↗</a>
+      </div>
     </section>
-
-    <div class="hero-bar">
-      <a class="hero-cta" href="./untethered.html">NEW ALBUM · 자유낙하 (Untethered) — LISTEN ↗</a>
-      <p class="collage-note">MUSIC / ART / LIFE<br>SELECT A FRAME TO EXPAND</p>
-    </div>
   </main>
 
-  <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="사진 확대 보기">
     <button class="lightbox-close" type="button" aria-label="닫기">×</button>
     <button class="lightbox-button lightbox-prev" type="button" aria-label="이전 사진">‹</button>
     <div class="lightbox-image-wrap"><img class="lightbox-image" alt="" src=""></div>
@@ -1361,286 +916,136 @@
     <span class="lightbox-count" aria-live="polite">01 / 09</span>
   </div>
 
-  <!-- ABOUT / BIO -->
-
+  <!-- 01 / ABOUT -->
   <section class="about" id="about" aria-labelledby="about-title">
-    <div class="about-heading">
-      <div>
-        <p class="about-kicker">SLEEQ / ABOUT</p>
+    <div class="container">
+      <span class="section-tag">01 / ABOUT</span>
+      <div class="about-heading">
         <h2 id="about-title">ABOUT</h2>
+        <span class="about-index">OFFICIAL BIO — EN</span>
       </div>
-      <span class="about-index">OFFICIAL BIO — EN</span>
-    </div>
 
-    <div class="about-grid">
-      <p class="about-kr">
-        서울 기반 독립 힙합 아티스트
-        <br>
-        슬릭(SLEEQ)
-      </p>
-
-      <div class="about-text">
-        <p class="about-bio" lang="en">
-          SLEEQ (슬릭) is a Seoul-based independent South Korean hip-hop artist — a solo rapper who writes and performs in Korean and English. She debuted in 2013 with LIGHTLESS and has released three studio albums: COLOSSUS (2016), LMFIL — Life Minus F Is Lie (2018), and 자유낙하 (Untethered) (2026). Released on November 22, 2026 through MUSIC&amp;NEW, Untethered is her third full-length album, her first in eight years, and contains 13 tracks, including “낙법 (Breakfall)”, “Need That” and “SHYK”; it is available on Spotify, Melon and YouTube. Her work is rooted in Korean hip-hop and alternative hip-hop, and her catalogue is listed on streaming services and music databases including Spotify, Melon, MusicBrainz, Discogs, Genius, Rate Your Music and Wikidata. Her official channels are Instagram (@squarksleeq), YouTube (@squarksleeq) and TikTok (@sleeq78). This official website collects her discography, tracklists and listening links for all three albums.
+      <div class="about-grid">
+        <p class="about-kr">
+          서울 기반 독립 힙합 아티스트<br>슬릭(SLEEQ)
         </p>
 
-        <p class="about-note" lang="en">
-          <strong>DISAMBIGUATION</strong>
-          SLEEQ (슬릭) is a solo artist from Seoul, South Korea, and is not affiliated with any other act releasing under a similar name, such as the Malaysian group SleeQ.
-        </p>
+        <div class="about-text">
+          <p class="about-bio" lang="en">
+            SLEEQ (슬릭) is a Seoul-based independent South Korean hip-hop artist — a solo rapper who writes and performs in Korean and English. She debuted in 2013 with LIGHTLESS and has released three studio albums: COLOSSUS (2016), LMFIL — Life Minus F Is Lie (2018), and 자유낙하 (Untethered) (2026). Released on November 22, 2026 through MUSIC&amp;NEW, Untethered is her third full-length album, her first in eight years, and contains 13 tracks, including “낙법 (Breakfall)”, “Need That” and “SHYK”; it is available on Spotify, Melon and YouTube. Her work is rooted in Korean hip-hop and alternative hip-hop, and her catalogue is listed on streaming services and music databases including Spotify, Melon, MusicBrainz, Discogs, Genius, Rate Your Music and Wikidata. Her official channels are Instagram (@squarksleeq), YouTube (@squarksleeq) and TikTok (@sleeq78). This official website collects her discography, tracklists and listening links for all three albums.
+          </p>
+
+          <p class="about-note" lang="en">
+            <strong>DISAMBIGUATION</strong>
+            SLEEQ (슬릭) is a solo artist from Seoul, South Korea, and is not affiliated with any other act releasing under a similar name, such as the Malaysian group SleeQ.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-
-  <!-- DISCOGRAPHY -->
-
+  <!-- 02 / DISCOGRAPHY -->
   <section class="discography" id="discography">
-
-    <div class="archive-heading">
-
-      <div>
-        <p class="section-label">
-          SLEEQ / DISCOGRAPHY
-        </p>
-
+    <div class="container">
+      <span class="section-tag">02 / DISCOGRAPHY</span>
+      <div class="archive-heading">
         <h2>ALBUM ARCHIVE</h2>
+        <span class="archive-count">001 — 003</span>
       </div>
 
-      <span class="archive-count">
-        001 — 003
-      </span>
-
-    </div>
-
-
-    <div class="album-grid">
-
-      <!-- UNTETHERED -->
-
-    <a href="./untethered.html" class="album-card">
-
-        <div class="album-cover">
-
-          <img
-            src="./images/untethered.jpg"
-            alt="자유낙하 Untethered album cover"
-            loading="lazy"
-          >
-
-          <span class="album-index">03</span>
-          <span class="album-arrow" aria-hidden="true">↗</span>
-
-        </div>
-
-        <div class="album-info">
-
-          <div class="album-title-row">
-            <h3>자유낙하 (Untethered)</h3>
-            <span>2026</span>
+      <div class="album-grid">
+        <a href="./untethered.html" class="album-card">
+          <div class="album-cover">
+            <img src="./images/untethered.jpg" alt="자유낙하 Untethered album cover" loading="lazy">
+            <span class="album-index">03</span>
+            <span class="album-arrow" aria-hidden="true">↗</span>
           </div>
-
-          <p>3RD FULL-LENGTH ALBUM</p>
-
-        </div>
-
-</a>
-
-
-      <!-- LMFIL -->
-
-    <a href="./lmfil.html" class="album-card">
-
-        <div class="album-cover">
-
-          <img
-            src="./images/lmfil.jpg"
-            alt="LMFIL album cover"
-            loading="lazy"
-          >
-
-          <span class="album-index">02</span>
-          <span class="album-arrow" aria-hidden="true">↗</span>
-
-        </div>
-
-        <div class="album-info">
-
-          <div class="album-title-row">
-            <h3>LMFIL</h3>
-            <span>2018</span>
+          <div class="album-info">
+            <div class="album-title-row">
+              <h3>자유낙하 (Untethered)</h3>
+              <span>2026</span>
+            </div>
+            <p>3RD FULL-LENGTH ALBUM</p>
           </div>
+        </a>
 
-          <p>2ND FULL-LENGTH ALBUM</p>
-
-        </div>
-
-</a>
-
-
-      <!-- COLOSSUS -->
-
-    <a href="./colossus.html" class="album-card">
-
-        <div class="album-cover">
-
-          <img
-            src="./images/colossus.jpg"
-            alt="COLOSSUS album cover"
-            loading="lazy"
-          >
-
-          <span class="album-index">01</span>
-          <span class="album-arrow" aria-hidden="true">↗</span>
-
-        </div>
-
-        <div class="album-info">
-
-          <div class="album-title-row">
-            <h3>COLOSSUS</h3>
-            <span>2016</span>
+        <a href="./lmfil.html" class="album-card">
+          <div class="album-cover">
+            <img src="./images/lmfil.jpg" alt="LMFIL album cover" loading="lazy">
+            <span class="album-index">02</span>
+            <span class="album-arrow" aria-hidden="true">↗</span>
           </div>
+          <div class="album-info">
+            <div class="album-title-row">
+              <h3>LMFIL</h3>
+              <span>2018</span>
+            </div>
+            <p>2ND FULL-LENGTH ALBUM</p>
+          </div>
+        </a>
 
-          <p>1ST FULL-LENGTH ALBUM</p>
+        <a href="./colossus.html" class="album-card">
+          <div class="album-cover">
+            <img src="./images/colossus.jpg" alt="COLOSSUS album cover" loading="lazy">
+            <span class="album-index">01</span>
+            <span class="album-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="album-info">
+            <div class="album-title-row">
+              <h3>COLOSSUS</h3>
+              <span>2016</span>
+            </div>
+            <p>1ST FULL-LENGTH ALBUM</p>
+          </div>
+        </a>
+      </div>
 
-        </div>
-
-</a>
-
+      <div class="archive-bottom">
+        <span>THREE ALBUMS</span>
+        <span>2016 — 2026</span>
+      </div>
     </div>
-
-
-    <div class="archive-bottom">
-      <span>THREE ALBUMS</span>
-      <span>2016 — 2026</span>
-    </div>
-
   </section>
 
+  <!-- 03 / CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <span class="section-tag">03 / CONTACT</span>
+      <div>
+        <a class="contact-email" href="mailto:squarksleeq@gmail.com">
+          <span class="contact-email-label">EMAIL ↗</span>
+          <span class="contact-email-address">squarksleeq@gmail.com</span>
+        </a>
+      </div>
 
- 
-<!-- CONTACT -->
-<section class="contact-section">
-  <p>CONTACT</p>
-
-  <a class="contact-email" href="mailto:squarksleeq@gmail.com">
-    <span class="contact-email-label">EMAIL ↗</span>
-    <span class="contact-email-address">squarksleeq@gmail.com</span>
-  </a>
-
-  <div class="social-links">
-    <a class="social-button"
-       href="https://instagram.com/squarksleeq"
-       target="_blank"
-       rel="noopener noreferrer">
-      INSTAGRAM ↗
-    </a>
-
-    <a class="social-button"
-       href="https://www.youtube.com/@squarksleeq"
-       target="_blank"
-       rel="noopener noreferrer">
-      YOUTUBE ↗
-    </a>
-
-    <a class="social-button"
-       href="https://open.spotify.com/artist/6o2aThSX75afHwksESovZH"
-       target="_blank"
-       rel="noopener noreferrer">
-      SPOTIFY ↗
-    </a>
-
-    <a class="social-button"
-       href="https://www.tiktok.com/@sleeq78"
-       target="_blank"
-       rel="noopener noreferrer">
-      TIKTOK ↗
-    </a>
-  </div>
-</section>
-
+      <div class="social-links">
+        <a class="social-button" href="https://instagram.com/squarksleeq" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+        <a class="social-button" href="https://www.youtube.com/@squarksleeq" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+        <a class="social-button" href="https://open.spotify.com/artist/6o2aThSX75afHwksESovZH" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a>
+        <a class="social-button" href="https://www.tiktok.com/@sleeq78" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
+      </div>
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer>
-    <span>© SLEEQ</span>
-    <span>SEOUL, KOREA</span>
+    <div class="footer-inner">
+      <span>© SLEEQ</span>
+      <span>SEOUL, KOREA</span>
+    </div>
   </footer>
 
-
-
-  <div class="photo-viewer" id="photoViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="viewer-close" type="button" aria-label="닫기">×</button>
-    <button class="viewer-prev" type="button" aria-label="이전 사진">‹</button>
-    <img class="viewer-image" src="" alt="">
-    <button class="viewer-next" type="button" aria-label="다음 사진">›</button>
-    <p class="viewer-meta" aria-live="polite"></p>
-  </div>
-
-  <script>
-    (() => {
-      const tiles = [...document.querySelectorAll('.portrait-tile')];
-      const viewer = document.getElementById('photoViewer');
-      const image = viewer.querySelector('.viewer-image');
-      const meta = viewer.querySelector('.viewer-meta');
-      const closeButton = viewer.querySelector('.viewer-close');
-      const previousButton = viewer.querySelector('.viewer-prev');
-      const nextButton = viewer.querySelector('.viewer-next');
-      let current = 0;
-      let returnFocus = null;
-
-      function showPhoto(index) {
-        current = (index + tiles.length) % tiles.length;
-        const tile = tiles[current];
-        const thumb = tile.querySelector('img');
-        image.src = tile.dataset.full;
-        image.alt = thumb.alt;
-        meta.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(tiles.length).padStart(2, '0');
-      }
-
-      function openViewer(index) {
-        returnFocus = document.activeElement;
-        showPhoto(index);
-        viewer.classList.add('is-open');
-        viewer.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('viewer-open');
-        closeButton.focus();
-      }
-
-      function closeViewer() {
-        viewer.classList.remove('is-open');
-        viewer.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('viewer-open');
-        image.src = '';
-        if (returnFocus) returnFocus.focus();
-      }
-
-      tiles.forEach((tile, index) => tile.addEventListener('click', () => openViewer(index)));
-      closeButton.addEventListener('click', closeViewer);
-      previousButton.addEventListener('click', () => showPhoto(current - 1));
-      nextButton.addEventListener('click', () => showPhoto(current + 1));
-
-      viewer.addEventListener('click', event => {
-        if (event.target === viewer) closeViewer();
-      });
-
-      document.addEventListener('keydown', event => {
-        if (!viewer.classList.contains('is-open')) return;
-        if (event.key === 'Escape') closeViewer();
-        if (event.key === 'ArrowLeft') showPhoto(current - 1);
-        if (event.key === 'ArrowRight') showPhoto(current + 1);
-      });
-    })();
-  </script>
-
-
+  <!-- SINGLE UNIFIED LIGHTBOX SCRIPT -->
   <script>
     (() => {
       const tiles = [...document.querySelectorAll('.photo-tile')];
       const lightbox = document.getElementById('photo-lightbox');
       const image = lightbox.querySelector('.lightbox-image');
       const count = lightbox.querySelector('.lightbox-count');
+      const closeBtn = lightbox.querySelector('.lightbox-close');
       let current = 0;
+      let returnFocus = null;
+
       const show = (index) => {
         current = (index + tiles.length) % tiles.length;
         const source = tiles[current].querySelector('img');
@@ -1648,21 +1053,31 @@
         image.alt = source.alt;
         count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(tiles.length).padStart(2, '0')}`;
       };
+
       const open = (index) => {
+        returnFocus = document.activeElement;
         show(index);
         lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightbox-open');
-        lightbox.querySelector('.lightbox-close').focus();
+        closeBtn.focus();
       };
+
       const close = () => {
         lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('lightbox-open');
+        if (returnFocus) returnFocus.focus();
       };
+
       tiles.forEach((tile, index) => tile.addEventListener('click', () => open(index)));
-      lightbox.querySelector('.lightbox-close').addEventListener('click', close);
+      closeBtn.addEventListener('click', close);
       lightbox.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
       lightbox.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
-      lightbox.addEventListener('click', (event) => { if (event.target === lightbox) close(); });
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) close();
+      });
+
       document.addEventListener('keydown', (event) => {
         if (!lightbox.classList.contains('is-open')) return;
         if (event.key === 'Escape') close();
