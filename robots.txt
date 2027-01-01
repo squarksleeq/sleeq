@@ -1,0 +1,16 @@
+# robots.txt - SLEEQ official website
+# https://squarksleeq.github.io/sleeq/
+
+User-agent: *
+Allow: /
+
+# AI search and answer engines - allowed
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://squarksleeq.github.io/sleeq/sitemap.xml

@@ -7,9 +7,10 @@
   <title>SLEEQ — Official Website</title>
   <meta
     name="description"
-    content="SLEEQ(슬릭) 공식 웹사이트 — 자유낙하 (Untethered), LMFIL, COLOSSUS. Music, Art, Life."
+    content="SLEEQ (슬릭) official website — Seoul-based independent South Korean hip-hop artist. Albums: 자유낙하 (Untethered) 2026, LMFIL 2018, COLOSSUS 2016. Bio and discography."
   >
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="canonical" href="https://squarksleeq.github.io/sleeq/">
   <meta name="theme-color" content="#bd2a23">
 
   <meta property="og:type" content="website">
@@ -17,7 +18,7 @@
   <meta property="og:title" content="SLEEQ — Official Website">
   <meta
     property="og:description"
-    content="SLEEQ(슬릭) 공식 웹사이트 — 자유낙하 (Untethered), LMFIL, COLOSSUS. Music, Art, Life."
+    content="SLEEQ (슬릭) official website — Seoul-based independent South Korean hip-hop artist. Albums: 자유낙하 (Untethered) 2026, LMFIL 2018, COLOSSUS 2016. Bio and discography."
   >
   <meta property="og:url" content="https://squarksleeq.github.io/sleeq/">
   <meta property="og:image" content="https://squarksleeq.github.io/sleeq/images/og-untethered.jpg">
@@ -27,7 +28,7 @@
   <meta name="twitter:title" content="SLEEQ — Official Website">
   <meta
     name="twitter:description"
-    content="SLEEQ(슬릭) 공식 웹사이트 — 자유낙하 (Untethered), LMFIL, COLOSSUS. Music, Art, Life."
+    content="SLEEQ (슬릭) official website — Seoul-based independent South Korean hip-hop artist. Albums: 자유낙하 (Untethered) 2026, LMFIL 2018, COLOSSUS 2016. Bio and discography."
   >
   <meta name="twitter:image" content="https://squarksleeq.github.io/sleeq/images/og-untethered.jpg">
 
@@ -561,7 +562,7 @@
       }
 
       .header-nav {
-        gap: 0;
+        gap: 16px;
       }
 
       .header-nav a {
@@ -1135,6 +1136,102 @@
     width: 100%;
   }
 }
+
+    /* =========================
+       ABOUT / BIO
+    ========================= */
+
+    .about {
+      position: relative;
+      padding: 86px var(--page-padding) 78px;
+      background: var(--black);
+      color: var(--yellow);
+      overflow: hidden;
+    }
+    .about::before {
+      content: "01 / ABOUT";
+      display: inline-block;
+      margin: -86px 0 42px calc(-1 * var(--page-padding));
+      padding: 14px 28px 12px var(--page-padding);
+      background: var(--yellow);
+      color: var(--black);
+      font: 10px/1 Arial, sans-serif;
+      letter-spacing: .18em;
+    }
+    .about-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 34px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(247,240,151,.32);
+    }
+    .about-kicker {
+      margin-bottom: 14px;
+      color: rgba(247,240,151,.62);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+    .about-heading h2 {
+      color: var(--yellow);
+      font-family: Arial, sans-serif;
+      font-size: clamp(30px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -.065em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .about-index {
+      padding-bottom: 8px;
+      color: rgba(247,240,151,.6);
+      font-size: 11px;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+      gap: clamp(24px, 4vw, 64px);
+      align-items: start;
+    }
+    .about-kr {
+      color: var(--yellow);
+      font-size: clamp(18px, 1.7vw, 24px);
+      line-height: 1.75;
+      letter-spacing: -.01em;
+      word-break: keep-all;
+    }
+    .about-bio {
+      color: rgba(247,240,151,.92);
+      font-size: clamp(14px, 1.05vw, 17px);
+      line-height: 2;
+      word-break: keep-all;
+    }
+    .about-note {
+      margin-top: 26px;
+      padding-left: 16px;
+      border-left: 1px solid rgba(247,240,151,.42);
+      color: rgba(247,240,151,.62);
+      font-size: 11px;
+      line-height: 1.9;
+      letter-spacing: .02em;
+      word-break: keep-all;
+    }
+    .about-note strong {
+      color: var(--yellow);
+      font-weight: 400;
+      letter-spacing: .16em;
+    }
+
+    @media (max-width: 700px) {
+      .about { padding: 64px 5vw 58px; }
+      .about::before { margin-top: -64px; margin-bottom: 30px; }
+      .about-heading { margin-bottom: 26px; padding-bottom: 16px; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .about-index { display: none; }
+      .about-bio { line-height: 1.95; }
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -1149,7 +1246,7 @@
       ],
       "url": "https://squarksleeq.github.io/sleeq/",
       "inLanguage": "ko",
-      "description": "SLEEQ(슬릭) 공식 웹사이트 — 자유낙하 (Untethered), LMFIL, COLOSSUS. Music, Art, Life.",
+      "description": "SLEEQ (슬릭) official website — Seoul-based independent South Korean hip-hop artist. Albums: 자유낙하 (Untethered) 2026, LMFIL 2018, COLOSSUS 2016. Bio and discography.",
       "about": {
         "@id": "https://squarksleeq.github.io/sleeq/#artist"
       },
@@ -1164,7 +1261,7 @@
       "alternateName": [
         "슬릭"
       ],
-      "description": "SLEEQ (슬릭) is an independent female rapper and solo artist from Seoul, South Korea. Official website of SLEEQ (슬릭) — 자유낙하 (Untethered), LMFIL, COLOSSUS.",
+      "description": "SLEEQ (슬릭) is a Seoul-based independent South Korean hip-hop artist. She debuted in 2013 with LIGHTLESS and has released three studio albums: COLOSSUS (2016), LMFIL — Life Minus F Is Lie (2018) and 자유낙하 (Untethered) (2026, MUSIC&NEW). Official website of SLEEQ (슬릭).",
       "url": "https://squarksleeq.github.io/sleeq/",
       "genre": [
         "Korean hip-hop",
@@ -1220,6 +1317,7 @@
     <a href="#" class="logo">SLEEQ</a>
 
     <nav class="header-nav">
+      <a href="#about">ABOUT ↓</a>
       <a href="#discography">DISCOGRAPHY ↘</a>
       <span class="header-label">OFFICIAL WEBSITE</span>
     </nav>
@@ -1258,6 +1356,38 @@
     <button class="lightbox-button lightbox-next" type="button" aria-label="다음 사진">›</button>
     <span class="lightbox-count" aria-live="polite">01 / 09</span>
   </div>
+
+  <!-- ABOUT / BIO -->
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-heading">
+      <div>
+        <p class="about-kicker">SLEEQ / ABOUT</p>
+        <h2 id="about-title">ABOUT</h2>
+      </div>
+      <span class="about-index">OFFICIAL BIO — EN</span>
+    </div>
+
+    <div class="about-grid">
+      <p class="about-kr">
+        서울 기반 독립 힙합 아티스트
+        <br>
+        슬릭(SLEEQ)
+      </p>
+
+      <div class="about-text">
+        <p class="about-bio" lang="en">
+          SLEEQ (슬릭) is a Seoul-based independent South Korean hip-hop artist — a solo rapper who writes and performs in Korean and English. She debuted in 2013 with LIGHTLESS and has released three studio albums: COLOSSUS (2016), LMFIL — Life Minus F Is Lie (2018), and 자유낙하 (Untethered) (2026). Released on November 22, 2026 through MUSIC&amp;NEW, Untethered is her third full-length album, her first in eight years, and contains 13 tracks, including “낙법 (Breakfall)”, “Need That” and “SHYK”; it is available on Spotify, Melon and YouTube. Her work is rooted in Korean hip-hop and alternative hip-hop, and her catalogue is listed on streaming services and music databases including Spotify, Melon, MusicBrainz, Discogs, Genius, Rate Your Music and Wikidata. Her official channels are Instagram (@squarksleeq), YouTube (@squarksleeq) and TikTok (@sleeq78). This official website collects her discography, tracklists and listening links for all three albums.
+        </p>
+
+        <p class="about-note" lang="en">
+          <strong>DISAMBIGUATION</strong>
+          SLEEQ (슬릭) is a solo artist from Seoul, South Korea, and is not affiliated with any other act releasing under a similar name, such as the Malaysian group SleeQ.
+        </p>
+      </div>
+    </div>
+  </section>
+
 
   <!-- DISCOGRAPHY -->
 
